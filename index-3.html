@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
+<title>Gameora — Discover PC Games</title>
+<style>
+:root{--bg:#090d18;--panel:#111827;--panel2:#172235;--text:#f4f7ff;--muted:#9ba9bd;--line:#26344a;--accent:#8b5cf6;--cyan:#22d3ee}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#1b2450 0,transparent 35%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#090d18eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--cyan)}nav a{color:var(--muted);text-decoration:none;margin-left:22px;font-size:14px}
+.wrap{max-width:1180px;margin:auto;padding:0 22px}.hero{padding:70px 0 42px}.tag{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.02;max-width:720px;margin:15px 0}.hero p{color:var(--muted);max-width:620px;line-height:1.7;font-size:16px}
+.searchrow{display:flex;gap:10px;max-width:650px;margin-top:27px}.searchrow input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;color:white;font-size:15px;outline:none}.searchrow input:focus{border-color:var(--cyan)}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:22px 0 18px}.sectionhead h2{margin:0;font-size:25px}.sectionhead p{color:var(--muted);font-size:13px;margin:7px 0 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 24px}.filter{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 14px;border-radius:30px;cursor:pointer}.filter.active,.filter:hover{background:var(--accent);border-color:var(--accent);color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:60px}.card{background:linear-gradient(150deg,#172235,#101827);border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:.2s;cursor:pointer}.card:hover{transform:translateY(-5px);border-color:#6474a0}
+.cover{height:185px;background:#202b40 center/cover no-repeat;display:flex;align-items:end;padding:14px;position:relative}.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,rgba(0,0,0,.7))}.cover b{z-index:1;font-size:12px;letter-spacing:1px;background:#090d18b8;padding:7px 10px;border-radius:20px}
+.cardbody{padding:17px}.card h3{margin:0 0 8px;font-size:19px}.meta{color:var(--muted);font-size:13px}.desc{color:#c3cede;font-size:13px;line-height:1.55;min-height:40px;margin:12px 0}.cardfoot{display:flex;justify-content:space-between;align-items:center;gap:8px}.details{color:var(--cyan);font-size:13px;font-weight:bold}
+button{font:inherit}.btn{display:inline-block;text-decoration:none;background:var(--accent);color:white;border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer}.btn:hover{filter:brightness(1.12)}.btn.secondary{background:var(--panel2);border:1px solid var(--line)}
+.empty{display:none;color:var(--muted);padding:25px 0}
+.about{border-top:1px solid var(--line);padding:34px 0 55px;color:var(--muted);line-height:1.7}.about h2{color:white}
+footer{border-top:1px solid var(--line);padding:22px;color:var(--muted);font-size:12px;text-align:center}
+.overlay{display:none;position:fixed;inset:0;background:#030610eF;z-index:10;overflow:auto;padding:25px 14px}.overlay.show{display:block}.detail{max-width:850px;margin:30px auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;position:relative}.detailhero{height:290px;background:#202b40 center/cover no-repeat;position:relative}.detailhero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,rgba(17,24,39,.98))}.detailcontent{padding:25px 28px 30px;margin-top:-65px;position:relative;z-index:1}.close{position:absolute;right:15px;top:15px;z-index:2;border:0;border-radius:50%;width:40px;height:40px;background:#080d18d9;color:white;font-size:23px;cursor:pointer}.detail h2{font-size:32px;margin:0 0 9px}.detail p{color:#c3cede;line-height:1.7}.detailactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.notice{font-size:12px!important;color:var(--muted)!important;margin-top:20px;border-top:1px solid var(--line);padding-top:15px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}nav a{margin-left:10px}}
+@media(max-width:560px){.nav{padding:14px 16px}.logo{font-size:22px}nav a{font-size:12px;margin-left:9px}.wrap{padding:0 16px}.hero{padding:48px 0 30px}.grid{grid-template-columns:1fr;gap:14px}.cover{height:205px}.searchrow{flex-direction:column}.detailhero{height:210px}.detailcontent{padding:20px;margin-top:-45px}.detail h2{font-size:26px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="logo">GAME<span>ORA</span></div><nav><a href="#games">Games</a><a href="#about">About</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<div class="tag">Your PC gaming discovery hub</div>
+<h1>Find your next<br><span style="color:var(--cyan)">great adventure.</span></h1>
+<p>Explore PC games, discover what makes them special, and find official stores where you can learn more and buy safely.</p>
+<div class="searchrow"><input id="search" type="search" placeholder="Search PC games..." aria-label="Search games"></div>
+</section>
+<section id="games">
+<div class="sectionhead"><div><h2>Explore PC Games</h2><p>Discover games across different genres.</p></div></div>
+<div class="filters">
+<button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Action">Action</button><button class="filter" data-filter="Adventure">Adventure</button><button class="filter" data-filter="Sports">Sports</button><button class="filter" data-filter="Racing">Racing</button><button class="filter" data-filter="Horror">Horror</button>
+</div>
+<div class="grid" id="grid"></div><div class="empty" id="empty">No games found. Try another search.</div>
+</section>
+<section class="about" id="about"><h2>About Gameora</h2><p>Gameora is an independent PC game discovery project. Our goal is to help players explore games and find trusted places to learn more about them. Gameora does not host game files or sell games directly.</p></section>
+</main>
+<footer>© 2026 Gameora. Independent project — not affiliated with the game publishers or developers.</footer>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Game details"><div class="detail"><button class="close" id="close" aria-label="Close">×</button><div class="detailhero" id="detailhero"></div><div class="detailcontent"><div class="tag" id="genre"></div><h2 id="title"></h2><div class="meta" id="meta"></div><p id="description"></p><div class="detailactions"><a class="btn" id="store" target="_blank" rel="noopener noreferrer">Visit official store</a><button class="btn secondary" id="back">Back to games</button></div><p class="notice">Store availability, system requirements, editions, and prices can change. Check the store page before buying. Gameora is an independent discovery website and is not affiliated with the publisher.</p></div></div></div>
+<script>
+const games=[
+{id:"rdr2",name:"Red Dead Redemption 2",genre:"Adventure",studio:"Rockstar Games",year:"2019",cover:"https://cdn.akamai.steamstatic.com/steam/apps/1174180/header.jpg",store:"https://store.steampowered.com/app/1174180/Red_Dead_Redemption_2/",desc:"An epic open-world western adventure set in America. Explore a vast world, meet memorable characters, and experience the story of Arthur Morgan and the Van der Linde gang."},
+{id:"mirage",name:"Assassin’s Creed Mirage",genre:"Action",studio:"Ubisoft",year:"2023",cover:"https://cdn.akamai.steamstatic.com/steam/apps/3035570/header.jpg",store:"https://store.steampowered.com/search/?term=Assassin%27s%20Creed%20Mirage",desc:"Become Basim, a clever street thief, and explore the bustling streets of ninth-century Baghdad in a story focused on stealth, parkour, and the roots of the Assassin Brotherhood."},
+{id:"fc",name:"EA SPORTS FC",genre:"Sports",studio:"EA SPORTS",year:"PC series",cover:"https://cdn.akamai.steamstatic.com/steam/apps/2669320/header.jpg",store:"https://store.steampowered.com/search/?term=EA%20SPORTS%20FC",desc:"Build your squad and experience club and international football on PC. Visit the official store to check the latest available edition and its features."},
+{id:"witcher",name:"The Witcher 3: Wild Hunt",genre:"Adventure",studio:"CD PROJEKT RED",year:"2015",cover:"https://cdn.akamai.steamstatic.com/steam/apps/292030/header.jpg",store:"https://store.steampowered.com/app/292030/The_Witcher_3_Wild_Hunt/",desc:"Play as Geralt of Rivia, a professional monster hunter, in a vast fantasy world full of choices, quests, dangerous creatures, and unforgettable stories."},
+{id:"forza",name:"Forza Horizon 5",genre:"Racing",studio:"Playground Games",year:"2021",cover:"https://cdn.akamai.steamstatic.com/steam/apps/1551360/header.jpg",store:"https://store.steampowered.com/app/1551360/Forza_Horizon_5/",desc:"Explore the vibrant open-world landscapes of Mexico in a festival of driving. Collect cars, take on challenges, and race across varied environments."},
+{id:"re4",name:"Resident Evil 4",genre:"Horror",studio:"Capcom",year:"2023",cover:"https://cdn.akamai.steamstatic.com/steam/apps/2050650/header.jpg",store:"https://store.steampowered.com/app/2050650/Resident_Evil_4/",desc:"A modern reimagining of the survival-horror classic. Follow Leon S. Kennedy on a dangerous mission filled with tense encounters and unsettling discoveries."}
+];
+const grid=document.getElementById("grid"),search=document.getElementById("search"),empty=document.getElementById("empty");
+let active="All";
+function render(){const q=search.value.toLowerCase().trim();const list=games.filter(g=>(active==="All"||g.genre===active)&&(g.name.toLowerCase().includes(q)||g.studio.toLowerCase().includes(q)||g.genre.toLowerCase().includes(q)));grid.innerHTML=list.map(g=>`<article class="card" data-id="${g.id}" tabindex="0"><div class="cover" style="background-image:url('${g.cover}')"><b>${g.genre.toUpperCase()}</b></div><div class="cardbody"><h3>${g.name}</h3><div class="meta">${g.studio} · ${g.year}</div><p class="desc">${g.desc.slice(0,105)}...</p><div class="cardfoot"><span class="details">View game details →</span><span class="meta">PC</span></div></div></article>`).join("");empty.style.display=list.length?"none":"block";grid.querySelectorAll(".card").forEach(card=>{card.addEventListener("click",()=>openGame(card.dataset.id));card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openGame(card.dataset.id)}})});}
+function openGame(id){const g=games.find(x=>x.id===id);if(!g)return;document.getElementById("detailhero").style.backgroundImage=`url('${g.cover}')`;document.getElementById("genre").textContent=g.genre+" · PC GAME";document.getElementById("title").textContent=g.name;document.getElementById("meta").textContent=g.studio+" · "+g.year;document.getElementById("description").textContent=g.desc;document.getElementById("store").href=g.store;document.getElementById("overlay").classList.add("show");document.body.style.overflow="hidden";}
+function closeGame(){document.getElementById("overlay").classList.remove("show");document.body.style.overflow="";}
+search.addEventListener("input",render);document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelector(".filter.active").classList.remove("active");b.classList.add("active");active=b.dataset.filter;render()}));document.getElementById("close").onclick=closeGame;document.getElementById("back").onclick=closeGame;document.getElementById("overlay").addEventListener("click",e=>{if(e.target.id==="overlay")closeGame()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeGame()});render();
+</script>
+</body></html>
